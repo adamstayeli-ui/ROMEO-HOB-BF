@@ -1,0 +1,27 @@
+
+name: Publish ROMEO HOB BF
+
+on:
+  push:
+    paths:
+      - "ROMEO_HOB_BF_DELTA.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Publish ZIP Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: ROMEO HOB BF v1.0.0
+          files: ROMEO_HOB_BF_DELTA.zip
+          make_latest: true
+          
